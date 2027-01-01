@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local tool state
+.claude/
+.claude-flow/
+.swarm/
+.playwright-mcp/
