@@ -333,13 +333,46 @@
     letter-spacing: 1px;
 }
 
+/* ---------- fill one window (see components/fitToWindow.js) ---------- */
+
+@media (min-width: 901px) {
+    .lp:has(.lp-main) { padding: 70px 32px 16px; } /* top clears the nav bar */
+    .lp .lp-plant { max-width: 360px; margin: 0 auto; }
+    .lp .friend-note { top: -40px; }
+    .lp .reminder-note { bottom: -56px; right: -48px; }
+    .lp .live-words { margin-top: 56px; }
+    .lp .lp-transcript { margin-top: 8px; padding: 10px 14px; }
+    /* Long transcripts scroll inside the box, staying at the newest words. */
+    .lp .lp-transcript p:last-child { max-height: 3em; overflow-y: auto; display: flex; flex-direction: column-reverse; }
+    .lp .scrapbook-card { padding: 36px 48px; }
+    .lp .journal-header { margin-bottom: 24px; }
+    .lp .growth-panel { padding: 24px; margin-bottom: 28px; }
+    .lp .journal-body { gap: 24px; }
+    .lp .lp-right { gap: 20px; }
+}
+
 /* ---------- small screens ---------- */
 
 /* Below 900px wide: stack everything in one column, photo first. */
 @media (max-width: 900px) {
     .lp-main { grid-template-columns: 1fr; gap: 96px; }
     .lp-left, .lp-right { grid-column: auto; }
-    .lp-left { max-width: 420px; margin: 64px auto 0; }
+    .lp-left { max-width: 420px; width: 100%; margin: 40px auto 0; }
+}
+
+/* Phones: use the full width with small margins. */
+@media (max-width: 600px) {
+    .lp { padding: 72px 16px 32px; }
+    .lp-main { gap: 56px; }
+    .lp .lp-plant { margin: 0 8px; }
+    .lp .reminder-note { right: -12px; width: 160px; }
+    .lp .scrapbook-card { padding: 28px 20px; }
+    .lp .journal-header { margin-bottom: 24px; }
+    .lp .journal-header h1 { font-size: 36px; }
+    .lp .growth-panel { padding: 20px 16px; margin-bottom: 28px; }
+    .lp .growth-note { font-size: 20px; line-height: 26px; }
+    .lp .controls-row { flex-wrap: wrap; gap: 16px; }
+    .lp .lp-footer { flex-direction: column; gap: 12px; padding: 0; text-align: center; }
 }
 
 

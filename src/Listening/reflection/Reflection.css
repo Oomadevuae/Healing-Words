@@ -1,0 +1,118 @@
+@import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
+
+/* The reflection screen. Colours are the design's own, slightly warmer than the listening view. */
+.lp .rf-main { --rf-sage: #7D8F74; --rf-clay: #B07D6E; }
+@media (min-width: 901px) {
+    .lp .rf-main { max-width: 1240px; gap: 64px; }
+}
+
+/* ---------- photo column: the design's small differences from the listening view ---------- */
+.lp .rf-main .friend-note { top: -48px; }
+.lp .rf-main .polaroid { transform: rotate(-2deg); transition-duration: 700ms; box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+.lp .rf-main .polaroid:hover { transform: rotate(0deg); }
+.lp .rf-main .polaroid-photo:not(.wilted) img:first-child { filter: sepia(0.1) contrast(0.95); }
+.lp .rf-main .reminder-note { bottom: -40px; right: -16px; background: #fff; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1); }
+
+/* ---------- card ---------- */
+.lp .rf-card {
+    position: relative;
+    padding: 48px;
+    border-radius: 4px;
+    background-color: #FAF3DC;
+    background-image: url('https://www.transparenttextures.com/patterns/p6.png');
+    box-shadow: 2px 10px 40px rgba(0,0,0,0.12);
+}
+.lp .rf-pixel { font-family: 'VT323', monospace; text-transform: uppercase; }
+.lp .rf-kind { color: var(--rf-sage); }
+.lp .rf-harsh { color: var(--rf-clay); }
+
+.lp .rf-header { margin-bottom: 32px; }
+.lp .rf-stage { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; font-size: 14px; line-height: 20px; }
+.lp .rf-stage-label { opacity: 0.6; }
+.lp .rf-stage-value { font-weight: 700; letter-spacing: 0.1em; color: var(--rf-sage); }
+
+.lp .rf-card .segmented-bar { height: 24px; margin-bottom: 40px; border-radius: 2px; border-color: rgba(255,255,255,0.2); background: rgba(0,0,0,0.15); box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.05); }
+.lp .rf-card .segmented-bar div, .lp .rf-card .segmented-bar div:last-child { border-right: 1px solid rgba(255,255,255,0.1); }
+.lp .rf-card .segmented-bar div.filled { background: var(--rf-sage); }
+
+.lp .rf-header h1, .lp .rf-header p, .lp .rf-stat-value, .lp .rf-counts div > span:first-child {
+    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+.lp .rf-header h1 { font-size: 36px; font-style: italic; font-weight: 400; line-height: 1.25; margin-bottom: 8px; }
+.lp .rf-header p { font-size: 18px; line-height: 28px; font-style: italic; opacity: 0.6; }
+
+/* ---------- numbers ---------- */
+.lp .rf-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+.lp .rf-stat { padding: 20px; background: rgba(255,255,255,0.4); border: 1px dashed rgba(125,143,116,0.4); border-radius: 12px; }
+.lp .rf-stat-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.5; margin-bottom: 4px; }
+.lp .rf-stat-value { font-size: 24px; line-height: 32px; font-weight: 600; }
+
+.lp .rf-counts { display: flex; flex-direction: column; gap: 16px; padding: 24px 0; margin-bottom: 32px; border-top: 1px solid rgba(0,0,0,0.05); border-bottom: 1px solid rgba(0,0,0,0.05); }
+.lp .rf-counts div { display: flex; justify-content: space-between; align-items: center; font-size: 18px; line-height: 28px; }
+.lp .rf-count { font-weight: 700; font-size: 16px; padding: 4px 12px; border-radius: 4px; }
+.lp .rf-count.rf-kind { background: rgba(125,143,116,0.1); }
+.lp .rf-count.rf-harsh { background: rgba(176,125,110,0.1); }
+
+.lp .rf-quote { border-left: 4px solid rgba(125,143,116,0.3); padding: 8px 0 8px 32px; margin-bottom: 40px; }
+.lp .rf-quote p { font-size: 20px; line-height: 1.625; font-style: italic; opacity: 0.9; }
+.lp .rf-quote strong { color: var(--rf-sage); }
+
+/* ---------- buttons and links ---------- */
+.lp .rf-actions { display: flex; flex-direction: column; gap: 16px; }
+.lp button.rf-primary, .lp button.rf-outline { width: 100%; border-radius: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+.lp button.rf-primary {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    padding: 16px 0; font-size: 12px; line-height: 16px;
+    background: var(--ink); color: #f2ede4;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+.lp button.rf-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.lp button.rf-outline { padding: 14px 0; font-size: 10px; border: 1px solid rgba(0,0,0,0.15); background: #fff; opacity: 0.7; transition: all 0.2s; }
+.lp button.rf-outline:hover { background: rgba(0,0,0,0.02); }
+.lp .rf-notice { text-align: center; opacity: 0.6; }
+.lp .rf-notice:empty { display: none; }
+
+.lp .rf-icon { display: inline-block; background: currentColor; mask: var(--icon) center / contain no-repeat; }
+.lp .rf-icon-mic { width: 18px; height: 18px; }
+.lp .rf-icon-caret { width: 9px; height: 9px; }
+
+.lp .rf-more { margin-top: 32px; display: flex; justify-content: center; }
+.lp .rf-more a { display: flex; align-items: center; gap: 8px; font-size: 9px; text-transform: uppercase; letter-spacing: 0.3em; opacity: 0.4; color: inherit; text-decoration: none; transition: opacity 0.15s; }
+.lp .rf-more a:hover { opacity: 1; }
+
+/* ---------- footer ---------- */
+.lp .rf-footer { display: flex; justify-content: space-between; align-items: center; padding: 0 8px; }
+.lp .rf-footer-note { font-size: 30px; line-height: 36px; opacity: 0.5; }
+.lp .rf-footer-right { display: flex; align-items: center; gap: 24px; }
+.lp .rf-footer-nav { display: flex; gap: 16px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.lp .rf-footer-nav a { color: var(--rf-sage); text-decoration: none; }
+.lp .rf-footer-nav a:hover { text-decoration: underline; }
+.lp .rf-dot { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.5); border: 1px solid rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: center; }
+.lp .rf-dot span { width: 6px; height: 6px; border-radius: 50%; background: rgba(0,0,0,0.2); }
+
+/* ---------- fill one window (see components/fitToWindow.js) ---------- */
+.lp .rf-card .segmented-bar.wilted div.filled { background: #c0392b; }
+@media (min-width: 901px) {
+    .lp .rf-card { padding: 28px 40px; }
+    .lp .rf-header, .lp .rf-stats, .lp .rf-quote { margin-bottom: 20px; }
+    .lp .rf-stage { margin-bottom: 10px; }
+    .lp .rf-card .segmented-bar { margin-bottom: 20px; }
+    .lp .rf-stat { padding: 14px 20px; }
+    .lp .rf-counts { gap: 8px; padding: 14px 0; margin-bottom: 20px; }
+    .lp .rf-actions { gap: 12px; }
+    .lp .rf-more { margin-top: 18px; }
+    .lp .rf-main .lp-right { gap: 16px; }
+    .lp .rf-main .friend-note { top: -40px; }
+    .lp .rf-main .reminder-note { bottom: -44px; right: -48px; }
+}
+@media (max-width: 600px) {
+    .lp .rf-card { padding: 28px 20px; }
+    .lp .rf-header h1 { font-size: 28px; }
+    .lp .rf-stats { gap: 12px; }
+    .lp .rf-stat { padding: 14px 12px; }
+    .lp .rf-stat-value { font-size: 18px; line-height: 24px; }
+    .lp .rf-quote { padding-left: 16px; }
+    .lp .rf-quote p { font-size: 18px; }
+    .lp .rf-footer { flex-direction: column; gap: 12px; text-align: center; }
+}

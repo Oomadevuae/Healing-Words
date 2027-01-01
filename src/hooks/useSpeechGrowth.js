@@ -219,7 +219,7 @@ export function useSpeechGrowth(onPhrase) {
         }
     };
 
-    const start = () => {
+    const start = (options) => {
         if (!SpeechRecognition) {
             setMessage("Speech recognition is not supported in this browser.");
             return;
@@ -228,7 +228,7 @@ export function useSpeechGrowth(onPhrase) {
         if (statusRef.current === "listening") return;
 
         // A new session starts fresh. Resuming a paused session keeps its transcript.
-        if (statusRef.current === "idle") {
+        if (statusRef.current === "idle" && !options?.keepTranscript) {
             transcriptRef.current = "";
             setTranscript("");
         }
@@ -260,6 +260,13 @@ export function useSpeechGrowth(onPhrase) {
         }
     };
 
+    // Also drops any old microphone message, for a fresh plant.
+    const clearTranscript = () => {
+        transcriptRef.current = "";
+        setTranscript("");
+        setMessage("");
+    };
+
     useEffect(() => {
         return () => {
             statusRef.current = "idle";
@@ -279,5 +286,6 @@ export function useSpeechGrowth(onPhrase) {
         start,
         pause,
         stop,
+        clearTranscript,
     };
 }

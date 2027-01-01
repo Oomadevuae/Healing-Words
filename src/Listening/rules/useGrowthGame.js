@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { addTime, addWords, newSession } from "./session";
 import { applyPhrase, createState } from "./growthState";
 import { parseDevState } from "./devState";
 import { floatsFor } from "./floats";
@@ -16,7 +17,7 @@ export function useGrowthGame() {
     const [view, setView] = useState(() => ({
         game: initialGame(),
         event: null,
-        sessionStart: null,
+        session: null,
         floats: [],
         wateringId: null,
     }));
@@ -40,7 +41,7 @@ export function useGrowthGame() {
 
     // `words` is [{ text, kind }]. Returns the plant's new state.
     const say = (words) => {
-        const { game, event, floats } = latest.current;
+        const { game, event, floats, session } = latest.current;
         const { state, gained, lost, first } = applyPhrase(game, words.map((word) => word.kind));
         const next = {
             id: (event?.id ?? 0) + 1,
@@ -54,6 +55,7 @@ export function useGrowthGame() {
             game: state,
             event: next,
             floats: [...floats, ...floatsFor(next)],
+            session: session && addWords(session, words),
             ...(gained > 0 && { wateringId: startWatering(next.id) }),
         });
         return state;
@@ -62,15 +64,20 @@ export function useGrowthGame() {
     // The event id keeps counting across sessions so float ids stay unique.
     const startSession = () => {
         const { game, event } = latest.current;
-        update({ sessionStart: game.points, event: event && { ...event, words: [], message: "" } });
+        update({ session: newSession(game.points), event: event && { ...event, words: [], message: "" } });
     };
 
     const removeFloat = (id) => update({ floats: latest.current.floats.filter((float) => float.id !== id) });
 
-    const reset = () => {
-        clearTimeout(wateringTimer.current);
-        update({ game: createState(), event: null, sessionStart: null, floats: [], wateringId: null });
+    const addListenedTime = (ms) => {
+        const { session } = latest.current;
+        if (session) update({ session: addTime(session, ms) });
     };
 
-    return { ...view, say, startSession, removeFloat, reset };
+    const reset = () => {
+        clearTimeout(wateringTimer.current);
+        update({ game: createState(), event: null, session: null, floats: [], wateringId: null });
+    };
+
+    return { ...view, say, startSession, removeFloat, addListenedTime, reset };
 }

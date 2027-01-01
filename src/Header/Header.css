@@ -48,3 +48,10 @@ nav a {
     color: #eeeeee;
 }
 
+/* Phones: smaller title and links so both fit on one row. */
+@media (max-width: 600px) {
+    .nav-bar { box-sizing: border-box; }
+    .menu-title a { font-size: 22px; white-space: nowrap; }
+    nav ul { padding: 0; text-align: right; }
+    nav li a { font-size: 11px; margin: 0 0 0 10px; white-space: nowrap; }
+}

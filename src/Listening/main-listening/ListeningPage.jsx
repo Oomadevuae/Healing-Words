@@ -1,4 +1,5 @@
 import "./Listening.css";
+import { useEffect, useRef } from "react";
 import Header from "../../Header/Header";
 import ReminderNote from "../components/ReminderNote";
 import JournalCard from "../components/JournalCard";
@@ -8,13 +9,15 @@ import FloatingScore from "../components/FloatingScore";
 import ReplantPlaceholder from "../components/ReplantPlaceholder";
 import { useSpeechGrowth } from "../../hooks/useSpeechGrowth";
 import { useGrowthGame } from "../rules/useGrowthGame";
-import { describeSession } from "../rules/sessionMessage";
+import { fitToWindow } from "../components/fitToWindow";
+import ReflectionView from "../reflection/ReflectionView";
+import { showReflection } from "../rules/session";
 import { getStage } from "../stages/main-stage/stageList";
 import { classifyWords } from "../words/classifyWords";
 
 // Scrapbook-style page where the user speaks and watches the plant grow.
 function ListeningPage() {
-    const { game, event, floats, wateringId, sessionStart, say, startSession, removeFloat, reset } = useGrowthGame();
+    const { game, event, floats, wateringId, session, say, startSession, addListenedTime, removeFloat, reset } = useGrowthGame();
     const stage = getStage(game.points);
 
     // Each finished phrase scores the plant; if that kills it, stop listening.
@@ -23,6 +26,18 @@ function ListeningPage() {
         if (words.length && say(words).dead) stop();
     };
     const speech = useSpeechGrowth(handlePhrase);
+
+    // Count only the time the microphone is on, not time paused.
+    const addTimeRef = useRef(addListenedTime);
+    useEffect(() => {
+        addTimeRef.current = addListenedTime;
+    });
+    const isListening = speech.status === "listening";
+    useEffect(() => {
+        if (!isListening) return undefined;
+        const startedAt = Date.now();
+        return () => addTimeRef.current(Date.now() - startedAt);
+    }, [isListening]);
 
     // Pressing Start from idle begins a new session total; resuming does not.
     const controls = {
@@ -33,8 +48,12 @@ function ListeningPage() {
         },
     };
 
-    const isSessionOver = speech.status === "idle" && sessionStart !== null;
-    const gameMessage = isSessionOver ? describeSession(game.points - sessionStart) : event?.message;
+    const isReflecting = showReflection({ status: speech.status, session, message: speech.message });
+
+    const plantNewSeed = () => {
+        speech.clearTranscript();
+        reset();
+    };
 
     return (
         <>
@@ -47,8 +66,18 @@ function ListeningPage() {
                     <main>
                         <ReplantPlaceholder onReplant={reset} />
                     </main>
+                ) : isReflecting ? (
+                    // Resume calls speech.start, not controls.start, so the session totals and transcript continue.
+                    <ReflectionView
+                        game={game}
+                        stage={stage}
+                        session={session}
+                        notice={speech.message}
+                        onResume={() => speech.start({ keepTranscript: true })}
+                        onNewSeed={plantNewSeed}
+                    />
                 ) : (
-                    <main className="lp-main">
+                    <main ref={fitToWindow} className="lp-main">
                         {/* Left column: the plant for this stage, then the words heard */}
                         <div className="lp-left">
                             <div className="lp-plant">
@@ -69,7 +98,7 @@ function ListeningPage() {
                         </div>
                         {/* Right column: journal card with the controls */}
                         <div className="lp-right">
-                            <JournalCard speech={controls} game={game} stageName={stage.name} message={speech.message ? "" : gameMessage} />
+                            <JournalCard speech={controls} game={game} stageName={stage.name} message={speech.message ? "" : event?.message} />
                             <FooterNav />
                         </div>
                     </main>
