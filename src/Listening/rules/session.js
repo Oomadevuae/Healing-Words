@@ -33,11 +33,12 @@ export function formatImpact(net) {
 }
 
 // The line under the title. `net` is points gained or lost this session.
-// eslint-disable-next-line no-unused-vars
+// A wilted plant comes first: it can still be up on the session overall.
 export function reflectionTagline(net, wilted) {
-    // TODO(you): return one line per outcome: wilted, gained, lost, unchanged.
-    if (wilted === true) return 
-    // A gain must read "The air feels lighter after your words."
+    if (wilted === true) return "Your plant is tired. Kind words can bring it back.";
+    if (net > 0) return "The air feels lighter after your words.";
+    if (net < 0) return "The air feels a little heavy right now.";
+    return "Your plant rested quietly beside you.";
 }
 
 // Everything the reflection screen says about a session.
